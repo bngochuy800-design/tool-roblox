@@ -3,18 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cosmic Hub</title>
+
+<title>Tool-Roblox</title>
 
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: Inter, Arial, sans-serif;
+    font-family:"Times New Roman", serif;
 }
 
 body{
-    background:#050505;
+    background:linear-gradient(
+        180deg,
+        #02040d 0%,
+        #0a1030 40%,
+        #12072b 100%
+    );
     color:white;
     overflow-x:hidden;
 }
@@ -26,35 +32,50 @@ body{
 }
 
 .container{
-    max-width:700px;
+    width:90%;
+    max-width:620px;
     margin:auto;
-    padding:50px 20px;
+    padding:50px 0;
 }
 
 .logo{
-    margin-bottom:50px;
+    margin-bottom:40px;
 }
 
 .logo h1{
-    font-size:70px;
-    letter-spacing:12px;
-    color:#ffd21f;
-    font-weight:700;
+    font-size:62px;
+    font-weight:bold;
+    letter-spacing:3px;
+
+    background:linear-gradient(
+        90deg,
+        #9f7fff,
+        #57d7ff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
 
 .logo p{
-    color:#777;
+    color:#9eb7ff;
+    font-size:19px;
     margin-top:8px;
-    font-size:22px;
 }
 
 .card{
-    background:rgba(15,15,15,.92);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:28px;
-    padding:32px;
-    margin-bottom:28px;
-    backdrop-filter:blur(10px);
+    background:rgba(12,18,40,.72);
+    border:1px solid rgba(140,160,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:24px;
+    padding:24px;
+    margin-bottom:22px;
+
+    box-shadow:
+    0 0 25px rgba(95,120,255,.08);
+
     transition:.25s;
 }
 
@@ -63,32 +84,39 @@ body{
 }
 
 .card h2{
-    color:#ffd21f;
-    font-size:40px;
-    margin-bottom:12px;
+    color:#bba8ff;
+    font-size:32px;
+    margin-bottom:10px;
 }
 
 .card p{
-    color:#888;
-    font-size:22px;
-    margin-bottom:28px;
+    color:#b4bde4;
+    font-size:18px;
+    margin-bottom:18px;
 }
 
 .btn{
-    color:#ffd21f;
+    color:#66dbff;
     text-decoration:none;
-    font-size:24px;
-    border-bottom:2px solid #ffd21f;
+    font-size:21px;
+
+    border-bottom:2px solid #66dbff;
     padding-bottom:4px;
+}
+
+.btn:hover{
+    opacity:.8;
 }
 
 .footer{
     text-align:center;
-    color:#666;
-    margin-top:40px;
+    margin-top:35px;
+    color:#8d96c5;
+    font-size:14px;
 }
 </style>
 </head>
+
 <body>
 
 <canvas id="stars"></canvas>
@@ -96,80 +124,123 @@ body{
 <div class="container">
 
     <div class="logo">
-        <h1>COSMIC</h1>
-        <p>Gaming Access Hub</p>
+        <h1>Tool-Roblox</h1>
+        <p>Tools by Inamation</p>
     </div>
 
     <div class="card">
         <h2>Bot Follow</h2>
         <p>Fast and Safe</p>
-        <a class="btn" href="https://inlnk.co/aUFIL" target="_blank">
-            Open →
+
+        <a class="btn"
+        href="https://inlnk.co/aUFIL"
+        target="_blank">
+        Open →
         </a>
     </div>
 
     <div class="card">
         <h2>Group Botter</h2>
         <p>Enjoy Bot</p>
-        <a class="btn" href="https://inlnk.co/evPSv" target="_blank">
-            Open →
+
+        <a class="btn"
+        href="https://inlnk.co/evPSv"
+        target="_blank">
+        Open →
         </a>
     </div>
 
     <div class="card">
         <h2>Copy Clothes</h2>
         <p>Copy Clothes Easy</p>
-        <a class="btn" href="https://inlnk.co/CwyGB" target="_blank">
-            Open →
+
+        <a class="btn"
+        href="https://inlnk.co/CwyGB"
+        target="_blank">
+        Open →
         </a>
     </div>
 
     <div class="footer">
-        Cosmic Hub © 2026
+        Tool-Roblox © 2026
     </div>
 
 </div>
 
 <script>
-const canvas=document.getElementById("stars");
-const ctx=canvas.getContext("2d");
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
 
 function resize(){
-    canvas.width=window.innerWidth;
-    canvas.height=window.innerHeight;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 }
+
 resize();
-window.addEventListener("resize",resize);
+window.addEventListener("resize", resize);
 
-const stars=[];
+const stars = [];
 
-for(let i=0;i<120;i++){
+for(let i = 0; i < 200; i++){
+
     stars.push({
         x:Math.random()*canvas.width,
         y:Math.random()*canvas.height,
-        size:Math.random()*2+1,
-        speed:Math.random()*2+0.3
+        size:Math.random()*2 + 0.5,
+        speed:Math.random()*0.2 + 0.03,
+        alpha:Math.random(),
+        pulse:(Math.random()*0.02)+0.003
     });
+
 }
 
 function animate(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
 
-    stars.forEach(s=>{
-        ctx.fillStyle="#ffd21f";
-        ctx.fillRect(s.x,s.y,s.size,s.size);
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
 
-        s.x-=s.speed;
-        s.y+=s.speed*0.15;
+    stars.forEach(star=>{
 
-        if(s.x<0){
-            s.x=canvas.width;
-            s.y=Math.random()*canvas.height;
+        star.alpha += star.pulse;
+
+        if(star.alpha > 1 ||
+           star.alpha < 0.2){
+            star.pulse *= -1;
         }
+
+        ctx.beginPath();
+
+        ctx.fillStyle =
+        `rgba(120,180,255,${star.alpha})`;
+
+        ctx.arc(
+            star.x,
+            star.y,
+            star.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        star.x -= star.speed;
+
+        if(star.x < 0){
+
+            star.x = canvas.width;
+            star.y = Math.random()*canvas.height;
+
+        }
+
     });
 
     requestAnimationFrame(animate);
 }
+
 animate();
 </script>
 
