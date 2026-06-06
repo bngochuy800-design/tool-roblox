@@ -1,1 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Hub</title>
 
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Inter, Arial, sans-serif;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.logo{
+    margin-bottom:50px;
+}
+
+.logo h1{
+    font-size:70px;
+    letter-spacing:12px;
+    color:#ffd21f;
+    font-weight:700;
+}
+
+.logo p{
+    color:#777;
+    margin-top:8px;
+    font-size:22px;
+}
+
+.card{
+    background:rgba(15,15,15,.92);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:28px;
+    padding:32px;
+    margin-bottom:28px;
+    backdrop-filter:blur(10px);
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card h2{
+    color:#ffd21f;
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#888;
+    font-size:22px;
+    margin-bottom:28px;
+}
+
+.btn{
+    color:#ffd21f;
+    text-decoration:none;
+    font-size:24px;
+    border-bottom:2px solid #ffd21f;
+    padding-bottom:4px;
+}
+
+.footer{
+    text-align:center;
+    color:#666;
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+    <div class="logo">
+        <h1>COSMIC</h1>
+        <p>Gaming Access Hub</p>
+    </div>
+
+    <div class="card">
+        <h2>Bot Follow</h2>
+        <p>Fast and Safe</p>
+        <a class="btn" href="https://inlnk.co/aUFIL" target="_blank">
+            Open →
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Group Botter</h2>
+        <p>Enjoy Bot</p>
+        <a class="btn" href="https://inlnk.co/evPSv" target="_blank">
+            Open →
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Copy Clothes</h2>
+        <p>Copy Clothes Easy</p>
+        <a class="btn" href="https://inlnk.co/CwyGB" target="_blank">
+            Open →
+        </a>
+    </div>
+
+    <div class="footer">
+        Cosmic Hub © 2026
+    </div>
+
+</div>
+
+<script>
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+const stars=[];
+
+for(let i=0;i<120;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*2+1,
+        speed:Math.random()*2+0.3
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    stars.forEach(s=>{
+        ctx.fillStyle="#ffd21f";
+        ctx.fillRect(s.x,s.y,s.size,s.size);
+
+        s.x-=s.speed;
+        s.y+=s.speed*0.15;
+
+        if(s.x<0){
+            s.x=canvas.width;
+            s.y=Math.random()*canvas.height;
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
